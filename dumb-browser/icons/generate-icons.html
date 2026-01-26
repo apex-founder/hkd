@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gerar Ícones - Dumb Browser</title>
+  <style>
+    body {
+      font-family: -apple-system, sans-serif;
+      padding: 40px;
+      background: #1a1a2e;
+      color: #fff;
+    }
+    h1 { margin-bottom: 20px; }
+    .icons { display: flex; gap: 20px; flex-wrap: wrap; }
+    .icon-box {
+      background: #16213e;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    canvas { display: block; margin: 10px auto; }
+    a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #667eea;
+      text-decoration: none;
+    }
+    .instructions {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gerador de Ícones - Dumb Browser</h1>
+  <p>Clique com o botão direito em cada ícone e selecione "Salvar imagem como..."</p>
+
+  <div class="icons">
+    <div class="icon-box">
+      <h3>16x16</h3>
+      <canvas id="icon16" width="16" height="16"></canvas>
+      <a id="link16" download="icon16.png">Baixar</a>
+    </div>
+    <div class="icon-box">
+      <h3>48x48</h3>
+      <canvas id="icon48" width="48" height="48"></canvas>
+      <a id="link48" download="icon48.png">Baixar</a>
+    </div>
+    <div class="icon-box">
+      <h3>128x128</h3>
+      <canvas id="icon128" width="128" height="128"></canvas>
+      <a id="link128" download="icon128.png">Baixar</a>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <h3>Instruções:</h3>
+    <ol>
+      <li>Clique em "Baixar" para cada tamanho de ícone</li>
+      <li>Salve os arquivos na pasta <code>dumb-browser/icons/</code></li>
+      <li>Os arquivos devem ser nomeados: icon16.png, icon48.png, icon128.png</li>
+    </ol>
+  </div>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const padding = size * 0.1;
+      const innerSize = size - (padding * 2);
+
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+
+      // Rounded rectangle background
+      const radius = size * 0.2;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, radius);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      // Draw "D" letter
+      ctx.fillStyle = '#fff';
+      ctx.font = `bold ${size * 0.6}px -apple-system, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('D', size / 2, size / 2 + size * 0.05);
+
+      return canvas;
+    }
+
+    const sizes = [16, 48, 128];
+    sizes.forEach(size => {
+      const canvas = document.getElementById(`icon${size}`);
+      drawIcon(canvas, size);
+
+      const link = document.getElementById(`link${size}`);
+      link.href = canvas.toDataURL('image/png');
+    });
+  </script>
+</body>
+</html>

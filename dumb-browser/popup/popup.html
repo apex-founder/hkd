@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dumb Browser</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Dumb Browser</h1>
+
+    <button id="toggleBtn" class="toggle-btn off">
+      <span class="status-text">OFF</span>
+    </button>
+
+    <div id="timerDisplay" class="timer-display hidden">
+      <span class="timer-label">Tempo em foco</span>
+      <span class="timer-value" id="timerValue">00:00</span>
+    </div>
+
+    <div class="whitelist">
+      <span class="whitelist-title">Sites permitidos:</span>
+      <ul class="whitelist-items">
+        <li>docs.google.com</li>
+        <li>notion.so</li>
+        <li>claude.ai</li>
+        <li>mail.google.com</li>
+        <li>github.com</li>
+        <li>localhost</li>
+      </ul>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
