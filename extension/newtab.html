@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab - Signal</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="logo">Signal</h1>
+      <p class="date" id="current-date"></p>
+    </header>
+
+    <main class="columns">
+      <!-- Looking Ahead Column -->
+      <section class="column">
+        <h2 class="column-title">Looking Ahead</h2>
+        <div class="cards">
+          <div class="card">
+            <span class="card-tag tag-project">Project</span>
+            <h3 class="card-title">Launch MVP</h3>
+            <p class="card-description">Finalize core features and prepare for beta release</p>
+            <div class="card-meta">
+              <span class="card-date">Feb 15</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="card-tag tag-personal">Personal</span>
+            <h3 class="card-title">Learn Rust</h3>
+            <p class="card-description">Complete chapters 1-5 of The Rust Book</p>
+            <div class="card-meta">
+              <span class="card-date">Mar 01</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="card-tag tag-meeting">Meeting</span>
+            <h3 class="card-title">Team Sync</h3>
+            <p class="card-description">Weekly standup with engineering team</p>
+            <div class="card-meta">
+              <span class="card-date">Tomorrow</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Don't Get Behind Column -->
+      <section class="column">
+        <h2 class="column-title">Don't Get Behind</h2>
+        <div class="cards">
+          <div class="card card-urgent">
+            <span class="card-tag tag-urgent">Urgent</span>
+            <h3 class="card-title">Fix Production Bug</h3>
+            <p class="card-description">Memory leak in user session handler</p>
+            <div class="card-meta">
+              <span class="card-date">Due Today</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="card-tag tag-review">Review</span>
+            <h3 class="card-title">Code Review PR #142</h3>
+            <p class="card-description">Authentication refactor needs approval</p>
+            <div class="card-meta">
+              <span class="card-date">Pending</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="card-tag tag-task">Task</span>
+            <h3 class="card-title">Update Dependencies</h3>
+            <p class="card-description">Security patches available for 3 packages</p>
+            <div class="card-meta">
+              <span class="card-date">This Week</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
